@@ -117,18 +117,32 @@ return {
     },
   },
 
-  -- add pyright to lspconfig
   {
-    "neovim/nvim-lspconfig",
-    ---@class PluginLspOpts
-    opts = {
-      ---@type lspconfig.options
-      servers = {
-        -- pyright will be automatically installed with mason and loaded with lspconfig
-        pyright = {},
-      },
+        "neovim/nvim-lspconfig",
+        opts = {
+            servers = {
+                clangd = {
+                    cmd = {
+                        "clangd",
+                        "--background-index",
+                        "--clang-tidy",
+                        "--header-insertion=never",
+                        "--completion-style=detailed",
+                        "--function-arg-placeholders",
+                        "--fallback-style=llvm",
+                    }
+                }
+            },
+        },
+        setup = {
+            clangd = function(_, opts)
+                local clangd_ext_opts = LazyVim.opts("clangd_extensions.nvim")
+                require("clangd_extensions").setup(vim.tbl_deep_extend("force", clangd_ext_opts or {}, { server = opts }))
+                return false
+            end,
+        },
+
     },
-  },
 
   -- add tsserver and setup with typescript.nvim instead of lspconfig
   {
