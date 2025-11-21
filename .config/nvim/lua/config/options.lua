@@ -76,3 +76,10 @@ opt.shiftwidth = 4 -- Number of spaces inserted when indenting
 vim.g.autoformat = false
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function()
+    vim.opt.conceallevel = 0
+    vim.opt.concealcursor = ""
+  end
+})
