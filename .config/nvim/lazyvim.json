@@ -1,11 +1,8 @@
 {
   "extras": [
-    "lazyvim.plugins.extras.editor.inc-rename",
-    "lazyvim.plugins.extras.editor.telescope",
     "lazyvim.plugins.extras.lang.clangd",
-    "lazyvim.plugins.extras.lang.git",
-    "lazyvim.plugins.extras.ui.indent-blankline",
-    "lazyvim.plugins.extras.util.gitui"
+    "lazyvim.plugins.extras.lang.erlang",
+    "lazyvim.plugins.extras.lang.python"
   ],
   "install_version": 8,
   "news": {

@@ -1,60 +1,6 @@
 -- since this is just an example spec, don't actually load anything here and return an empty spec
 -- stylua: ignore
-if true then return {
-
-    { "ellisonleao/gruvbox.nvim" },
-
-    -- Configure LazyVim to load gruvbox
-    {
-        "LazyVim/LazyVim",
-        opts = {
-            colorscheme = "gruvbox",
-        },
-    },
-    {
-        "folke/snacks.nvim",
-        opts = {
-            indent = {
-                enabled = false,
-            },
-            words = {
-                enabled = false
-            },
-        },
-    },
-    {
-        "neovim/nvim-lspconfig",
-        ---@class PluginLspOpts
-        opts = {
-            autoformat = false,
-            ---@type lspconfig.options
-            servers = {
-                pyright = {
-                    capabilities = (function()
-                        local capabilities = vim.lsp.protocol.make_client_capabilities()
-                        capabilities.textDocument.publishDiagnostics.tagSupport.valueSet = { 2 }
-                        return capabilities
-                    end)(),
-                    settings = {
-                        python = {
-                            analysis = {
-                                useLibraryCodeForTypes = true,
-                                diagnosticSeverityOverrides = {
-                                    reportUnusedVariable = nil, -- or anything
-                                },
-                                typeCheckingMode = nil,
-                            },
-                        },
-                    },
-                },
-                ruff_lsp = {
-                    on_attach = function(client, _) client.server_capabilities.hoverProvider = false end,
-                },
-            },
-        }
-    },
-    { "folke/trouble.nvim", enabled = false },
-} end
+if true then return {} end
 
 -- every spec file under the "plugins" directory will be loaded automatically by lazy.nvim
 --
@@ -117,32 +63,18 @@ return {
     },
   },
 
+  -- add pyright to lspconfig
   {
-        "neovim/nvim-lspconfig",
-        opts = {
-            servers = {
-                clangd = {
-                    cmd = {
-                        "clangd",
-                        "--background-index",
-                        "--clang-tidy",
-                        "--header-insertion=never",
-                        "--completion-style=detailed",
-                        "--function-arg-placeholders",
-                        "--fallback-style=llvm",
-                    }
-                }
-            },
-        },
-        setup = {
-            clangd = function(_, opts)
-                local clangd_ext_opts = LazyVim.opts("clangd_extensions.nvim")
-                require("clangd_extensions").setup(vim.tbl_deep_extend("force", clangd_ext_opts or {}, { server = opts }))
-                return false
-            end,
-        },
-
+    "neovim/nvim-lspconfig",
+    ---@class PluginLspOpts
+    opts = {
+      ---@type lspconfig.options
+      servers = {
+        -- pyright will be automatically installed with mason and loaded with lspconfig
+        pyright = {},
+      },
     },
+  },
 
   -- add tsserver and setup with typescript.nvim instead of lspconfig
   {
