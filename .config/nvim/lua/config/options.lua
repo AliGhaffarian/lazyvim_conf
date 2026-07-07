@@ -47,3 +47,13 @@ vim.keymap.set("v", "<leader>sw", '<esc><cmd>lua require("spectre").open_visual(
 vim.keymap.set("n", "<leader>sp", '<cmd>lua require("spectre").open_file_search({select_word=true})<CR>', {
   desc = "Search on current file",
 })
+
+-- Go specific settings: Use real tabs, set tab width to 4
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "go",
+  callback = function()
+    vim.opt_local.tabstop = 4       -- Visual width of a tab
+    vim.opt_local.shiftwidth = 4    -- Size of an indent
+    vim.opt_local.softtabstop = 4   -- Number of spaces tabs feel like while editing
+  end,
+})
